@@ -10,8 +10,8 @@ start:
 	${PACKAGE_MANAGE} install -r requirements.txt
 
 format:
-	@echo '🖊️  Format code'
-	@black ${MAIN_FILE} src/
+	@echo '🖊️ Format code'
+	@black ${MAIN_FILE} arco_install/
 
 sh_file:
 	${LANG} ${MAIN_FILE} -e

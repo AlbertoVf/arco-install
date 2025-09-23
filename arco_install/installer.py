@@ -5,7 +5,7 @@ from arco_install import RepositoryValues, sh_output, log, log_date, console_log
 
 @log_date("update mirrorlist with reflector")
 def update():
-    subprocess.run( "sudo reflector -f 20 -l 15 -n 10 --save /etc/pacman.d/mirrorlist", shell=True, check=True, )
+    subprocess.run("sudo reflector -f 20 -l 15 -n 10 --save /etc/pacman.d/mirrorlist", shell=True, check=True)
 
 
 @log_date("Install the software")
@@ -14,7 +14,7 @@ def install(repository: str):
     def package_install(software: str, repository: str):
         def is_installed(software):
             command = read_installation_command("check").split(" ") + [software]
-            status = subprocess.run( command, stdout=subprocess.PIPE, stderr=subprocess.PIPE )
+            status = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             return status.returncode == 0
 
         command = repository.split(" ") + [software]
@@ -29,7 +29,7 @@ def install(repository: str):
                 log(f"INFO: The package {software} has been installed correctly")
             except subprocess.CalledProcessError as e:
                 console_log_message(software, "ERROR")
-                log( f"ERROR: The package {software} could not be installed :: `{repository} {software}`" )
+                log(f"ERROR: The package {software} could not be installed :: `{repository} {software}`")
 
     log_date(f"Installing {repository} packages")
     command = read_installation_command(repository)
